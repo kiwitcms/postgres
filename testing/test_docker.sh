@@ -25,6 +25,7 @@ rlJournalStart
 
         rlRun -t -c 'echo -e "super-root\nroot@example.com\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\n" | docker exec -i web /Kiwi/manage.py initial_setup --database postgres_17'
         rlRun -t -c 'echo -e "super-root\nroot@example.com\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\n" | docker exec -i web /Kiwi/manage.py initial_setup --database postgres_18'
+        rlRun -t -c 'echo -e "super-root\nroot@example.com\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\nsecret-2a9a34cd-e51d-4039-b709-b45f629a5595\n" | docker exec -i web /Kiwi/manage.py initial_setup --database postgres_19'
 
         # assert only after initial configuration has been applied
         assert_up_and_running
@@ -45,6 +46,10 @@ rlJournalStart
         rlRun -t -c "docker run -d --name=replica_18 --network=postgres_default -e POSTGRES_REPLICATION_USER=rpl_usr_18 -e POSTGRES_REPLICATION_PASSWORD=replicate-me -e POSTGRES_PRIMARY_HOST=postgres_18 postgres-postgres_18:latest"
         sleep 120
         rlRun -t -c "docker logs replica_18"
+
+        rlRun -t -c "docker run -d --name=replica_19 --network=postgres_default -e POSTGRES_REPLICATION_USER=rpl_usr_19 -e POSTGRES_REPLICATION_PASSWORD=replicate-me -e POSTGRES_PRIMARY_HOST=postgres_19 postgres-postgres_19:latest"
+        sleep 120
+        rlRun -t -c "docker logs replica_19"
     rlPhaseEnd
 
     rlPhaseStartTest "Container restart"
@@ -72,6 +77,9 @@ rlJournalStart
 
         REPLICA_18_ADDRESS=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' replica_18)
         rlRun -t -c "psql --dbname 'postgres://kiwitcms:kiwitcms@$REPLICA_18_ADDRESS/kiwitcms?sslmode=require' -c 'SELECT * FROM management_priority;' | grep '5 rows'"
+
+        REPLICA_19_ADDRESS=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' replica_19)
+        rlRun -t -c "psql --dbname 'postgres://kiwitcms:kiwitcms@$REPLICA_19_ADDRESS/kiwitcms?sslmode=require' -c 'SELECT * FROM management_priority;' | grep '5 rows'"
     rlPhaseEnd
 
     rlPhaseStartCleanup
@@ -81,10 +89,14 @@ rlJournalStart
         rlRun -t -c "docker kill replica_18"
         rlRun -t -c "docker rm replica_18"
 
+        rlRun -t -c "docker kill replica_19"
+        rlRun -t -c "docker rm replica_19"
+
         rlRun -t -c "docker compose down"
         if [ -n "$ImageOS" ]; then
             rlRun -t -c "docker volume rm postgres_db17_data"
             rlRun -t -c "docker volume rm postgres_db18_data"
+            rlRun -t -c "docker volume rm postgres_db19_data"
         fi
     rlPhaseEnd
 rlJournalEnd

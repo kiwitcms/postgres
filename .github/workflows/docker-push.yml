@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        version: [17, 18]
+        version: [17, 18, 19]
 
     steps:
       - uses: actions/checkout@v7

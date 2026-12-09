@@ -21,3 +21,4 @@ EOSQL
 
 replication_user "rpl_usr_17" "replicate-me"
 replication_user "rpl_usr_18" "replicate-me"
+replication_user "rpl_usr_19" "replicate-me"
