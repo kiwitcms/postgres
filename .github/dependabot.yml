@@ -9,3 +9,11 @@ updates:
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
+    # Keep the per-directory layout manual: only refresh the pinned SHA256
+    # digests, never the postgres major/minor/patch tags.
+    ignore:
+      - dependency-name: "postgres"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
