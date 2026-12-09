@@ -6,6 +6,7 @@ updates:
       - "/"
       - "/17"
       - "/18"
+      - "/19"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5

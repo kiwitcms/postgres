@@ -76,12 +76,23 @@ services:
             - db18_data:/var/lib/postgresql
             - ./initdb.d/01_replication_users.sh:/docker-entrypoint-initdb.d/01_replication_users.sh:Z
 
+    postgres_19:
+        extends: postgres_17
+        container_name: postgres_19
+        build: !override
+          context: 19/
+          dockerfile: Dockerfile
+        volumes:
+            - db19_data:/var/lib/postgresql
+            - ./initdb.d/01_replication_users.sh:/docker-entrypoint-initdb.d/01_replication_users.sh:Z
+
     web:
         container_name: web
         image: pub.kiwitcms.eu/kiwitcms/kiwitcms:latest
         depends_on:
             - postgres_17
             - postgres_18
+            - postgres_19
         restart: always
         ports:
             - 80:8080
@@ -102,6 +113,7 @@ services:
 volumes:
     db17_data:
     db18_data:
+    db19_data:
 
 
 networks:
