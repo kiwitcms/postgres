@@ -96,6 +96,7 @@ services:
             KIWI_DB_USER: kiwitcms
             KIWI_DB_PASSWORD: kiwitcms
             KIWI_DB_SSL_MODE: require
+            KIWI_SECRET_KEY: "${KIWI_SECRET_KEY:-change-me}"
 
 
 volumes:

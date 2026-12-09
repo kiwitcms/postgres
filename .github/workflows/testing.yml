@@ -55,6 +55,10 @@ jobs:
               sudo make -C beakerlib/ install
           fi
 
+      - name: Generate test secret
+        run: |
+          echo "KIWI_SECRET_KEY=$(uuidgen)" >> "$GITHUB_ENV"
+
       - name: Run tests
         run: |
           ./testing/runner.sh
