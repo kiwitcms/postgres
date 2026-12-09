@@ -34,15 +34,15 @@ jobs:
         run: |
           TIMESTAMP=$(date +"%Y%m%d%H%M%S")
 
-          docker build --sbom=true --provenance=mode=max -t kiwitcms/postgres:${{ matrix.version }} .
-          docker tag kiwitcms/postgres:${{ matrix.version }} kiwitcms/postgres:${{ matrix.version }}-$TIMESTAMP
+          docker build --sbom=true --provenance=mode=max -t quay.io/kiwitcms/postgres:${{ matrix.version }} .
+          docker tag quay.io/kiwitcms/postgres:${{ matrix.version }} quay.io/kiwitcms/postgres:${{ matrix.version }}-$TIMESTAMP
 
           docker images
 
-          echo "${{ secrets.DOCKER_PUSH_TOKEN }}" | docker login -u="${{ secrets.DOCKER_PUSH_USERNAME }}" --password-stdin
-          docker push kiwitcms/postgres:${{ matrix.version }}-$TIMESTAMP
-          docker push kiwitcms/postgres:${{ matrix.version }}
-          docker logout
+          echo "${{ secrets.DOCKER_PUSH_TOKEN }}" | docker login quay.io -u="${{ secrets.DOCKER_PUSH_USERNAME }}" --password-stdin
+          docker push quay.io/kiwitcms/postgres:${{ matrix.version }}-$TIMESTAMP
+          docker push quay.io/kiwitcms/postgres:${{ matrix.version }}
+          docker logout quay.io
 
       - name: Remove container registry credentials
         if: always()
