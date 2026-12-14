@@ -62,3 +62,13 @@ jobs:
       - name: Run tests
         run: |
           ./testing/runner.sh
+
+  rpm:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build RPM packages
+        run: make build-pkg
