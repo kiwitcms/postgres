@@ -37,6 +37,9 @@ jobs:
 
           docker images
 
+      - name: Build RPM packages for postgres:${{ matrix.version }}
+        run: make PG_VERSION=${{ matrix.version }} build-pkg
+
   end-to-end:
     runs-on: ubuntu-26.04
     steps:
@@ -62,13 +65,3 @@ jobs:
       - name: Run tests
         run: |
           ./testing/runner.sh
-
-  rpm:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Build RPM packages
-        run: make build-pkg

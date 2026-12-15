@@ -44,20 +44,13 @@ jobs:
           docker push quay.io/kiwitcms/postgres:${{ matrix.version }}
           docker logout quay.io
 
+      - name: Build & push RPM packages for postgres:${{ matrix.version }}
+        env:
+          GEMFURY_PUSH_TOKEN: ${{ secrets.GEMFURY_PUSH_TOKEN }}
+        run: make PG_VERSION=${{ matrix.version }} upload-pkg
+
       - name: Remove container registry credentials
         if: always()
         run: |
           docker logout || true
           rm -f ~/.docker/config.json
-
-  rpm:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Upload RPM packages
-        env:
-          GEMFURY_PUSH_TOKEN: ${{ secrets.GEMFURY_PUSH_TOKEN }}
-        run: make upload-pkg
