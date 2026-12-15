@@ -17,7 +17,7 @@ upload-pkg: build-pkg
 	@test -n "$$GEMFURY_PUSH_TOKEN" || { echo "GEMFURY_PUSH_TOKEN is not set"; exit 2; }
 	@for rpm in $$(find dist -type f \( \
 		-name 'postgresql[0-9][0-9]-[0-9]*.rpm' -o \
-		-name 'postgresql[0-9][0-9]-libs-*.rpm' \)); do \
+		-name 'postgresql[0-9][0-9]-libs-[0-9]*.rpm' \)); do \
 		echo "Uploading $$rpm"; \
 		curl -fsS -F package=@"$$rpm" "https://$$GEMFURY_PUSH_TOKEN@push.fury.io/kiwitcms/"; \
 		echo; \
