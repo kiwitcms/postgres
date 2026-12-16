@@ -14,10 +14,11 @@ permissions:
 
 jobs:
   docker-build:
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.runs-on }}
     strategy:
       matrix:
         version: [17, 18, 19]
+        runs-on: [ubuntu-26.04, ubuntu-26.04-arm]
 
     steps:
       - uses: actions/checkout@v7
@@ -31,6 +32,7 @@ jobs:
           docker compose --version
 
       - name: Build kiwitcms/postgres:${{ matrix.version }}
+        if: ${{ !endsWith(matrix.runs-on, '-arm') }}
         working-directory: ${{ matrix.version }}
         run: |
           docker build --sbom=true --provenance=mode=max -t kiwitcms/postgres:${{ matrix.version }} .
